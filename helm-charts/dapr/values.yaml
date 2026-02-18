@@ -1,0 +1,39 @@
+# Default values for dapr
+# This is a YAML-formatted file.
+# Declare variables to be passed into your templates.
+
+# Controls the default placement for Dapr
+placement:
+  enabled: true
+  replicas: 1
+
+# Controls the default operator for Dapr
+operator:
+  enabled: true
+  replicas: 1
+
+# Controls the default sentry for Dapr
+sentry:
+  enabled: true
+  replicas: 1
+
+# Controls the default dashboard for Dapr
+dashboard:
+  enabled: true
+  replicas: 1
+
+# Configuration for Dapr runtime
+runtime:
+  enabled: true
+  globalConfig: dapr-config
+  placementServiceHost: ""
+  logAsJSON: false
+  logLevel: info
+  maxConcurrency: -1
+  enableMTLS: true
+  sentryAddress: ""
+
+# Configuration for Dapr components
+components:
+  enabled: true
+  # Add custom components here

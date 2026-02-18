@@ -1,0 +1,24 @@
+{{- if .Values.zookeeper.enabled }}
+apiVersion: kafka.strimzi.io/v1beta2
+kind: Kafka
+metadata:
+  name: todo-kafka-zookeeper
+spec:
+  zookeeper:
+    replicas: {{ .Values.zookeeper.replicaCount }}
+    storage:
+      type: persistent-claim
+      size: 5Gi
+      deleteClaim: false
+    config:
+      tickTime: 2000
+      initLimit: 5
+      syncLimit: 2
+      maxClientCnxns: 0
+      autopurge.snapRetainCount: 3
+      autopurge.purgeInterval: 1
+      quorumListenOnAllIPs: false
+  entityOperator:
+    topicOperator: {}
+    userOperator: {}
+{{- end }}

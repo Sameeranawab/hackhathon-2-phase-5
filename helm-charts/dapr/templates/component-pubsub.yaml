@@ -1,0 +1,17 @@
+apiVersion: dapr.io/v1alpha1
+kind: Component
+metadata:
+  name: todo-pubsub
+  namespace: {{ .Release.Namespace }}
+spec:
+  type: pubsub.kafka
+  version: v1
+  metadata:
+  - name: brokers
+    value: "kafka.messaging.svc.cluster.local:9092"
+  - name: consumerGroup
+    value: "todo-consumer-group"
+  - name: clientID
+    value: "todo-app"
+  - name: authRequired
+    value: "false"

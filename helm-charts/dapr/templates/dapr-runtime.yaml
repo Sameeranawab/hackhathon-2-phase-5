@@ -1,0 +1,19 @@
+apiVersion: dapr.io/v1alpha1
+kind: Configuration
+metadata:
+  name: dapr-config
+  namespace: {{ .Release.Namespace }}
+spec:
+  tracing:
+    samplingRate: "1"
+    zipkin:
+      endpointAddress: "http://zipkin.default.svc.cluster.local:9411/api/v2/spans"
+  mtls:
+    enabled: true
+  httpPipeline:
+    handlers: []
+  features:
+    - name: proxy.grpc
+      enabled: true
+    - name: proxy.http
+      enabled: true
